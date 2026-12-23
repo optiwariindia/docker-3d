@@ -1,0 +1,30 @@
+# Dependencies & build outputs
+node_modules
+**/node_modules
+dist
+**/dist
+build
+coverage
+*.tsbuildinfo
+
+# Local database & persistent data (MongoDB stays outside image)
+db
+mongodb_data
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+certs
+
+# VCS, docs, logs & editor
+.git
+.gitignore
+.vscode
+.idea
+*.log
+logs
+README.md
+docs

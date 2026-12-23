@@ -1,0 +1,36 @@
+{
+  "name": "docker-universe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Docker Universe - 3D Docker Infrastructure Monitoring and Management Platform",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=24.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently -n shared,backend,frontend -c cyan,green,blue \"npm run dev -w @docker-universe/shared\" \"npm run dev -w @docker-universe/backend\" \"npm run dev -w @docker-universe/frontend\"",
+    "build": "npm run build -w @docker-universe/shared && npm run build -w @docker-universe/backend && npm run build -w @docker-universe/frontend",
+    "typecheck": "npm run typecheck -w @docker-universe/shared && npm run typecheck -w @docker-universe/backend && npm run typecheck -w @docker-universe/frontend",
+    "lint": "eslint .",
+    "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,md,css,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,json,md,css,yml,yaml}\"",
+    "test": "npm run test -w @docker-universe/shared && npm run test -w @docker-universe/backend && npm run test -w @docker-universe/frontend",
+    "docker:up": "docker compose up -d --build",
+    "docker:down": "docker compose down"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.18.0",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.18.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "eslint-plugin-react-refresh": "^0.4.18",
+    "globals": "^15.14.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.20.0"
+  }
+}
